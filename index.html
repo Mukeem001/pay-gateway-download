@@ -51,7 +51,7 @@ h3{font-size:19px;font-weight:700;line-height:1.3}
 .btn-secondary svg{transition:transform .2s}
 .btn-secondary:hover svg{transform:translateX(2px)}
 /* Navbar */
-header.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:box-shadow .25s}
+header.nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 1px 0 rgba(10,37,64,.04);transition:box-shadow .25s}
 header.nav.scrolled{box-shadow:var(--shadow-md)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .brand{display:flex;align-items:center;text-decoration:none;flex:none}
@@ -67,19 +67,22 @@ header.nav.scrolled{box-shadow:var(--shadow-md)}
 .mobile-panel a.row{display:flex;align-items:center;height:52px;text-decoration:none;font-size:17px;font-weight:500;border-bottom:1px solid var(--border)}
 .mobile-panel .btn{width:100%;margin-top:16px}
 /* Hero */
-.hero{padding:88px 0 96px;background:radial-gradient(720px 460px at 85% -10%,#EFF6FF 0%,rgba(239,246,255,0) 70%),#fff}
-.hero-grid{display:grid;grid-template-columns:55fr 45fr;gap:64px;align-items:center}
+.hero{padding:88px 0 96px;background:radial-gradient(720px 460px at 85% -10%,#EFF6FF 0%,rgba(239,246,255,0) 70%),#fff;position:relative;overflow:hidden;isolation:isolate}
+.hero-grid{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:64px;align-items:center;position:relative}
+.hero-grid>*{min-width:0}
+.hero-copy{position:relative;z-index:2}
+.hero-copy h1{color:var(--navy-900)}
 .badge{display:inline-flex;align-items:center;gap:8px;background:var(--blue-50);color:var(--blue-700);font-size:12px;font-weight:700;letter-spacing:.1em;padding:8px 14px;border-radius:999px;margin-bottom:24px}
 .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--blue-600);animation:pulse 2.4s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 h1 .accent{color:var(--blue-600)}
 .hero .lead{margin:24px 0 36px;max-width:560px}
 .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
-.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:14px;font-weight:500;color:var(--slate-500)}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:14px;font-weight:600;color:var(--slate-600)}
 .hero-meta span{display:inline-flex;align-items:center;gap:7px}
 .hero-meta svg{width:17px;height:17px;color:var(--blue-600)}
-.hero-visual{position:relative;display:flex;justify-content:center}
-.phone{width:min(312px,80vw);background:var(--navy-900);border-radius:42px;padding:10px;box-shadow:var(--shadow-lg);position:relative}
+.hero-visual{position:relative;z-index:1;display:flex;justify-content:center;min-width:0}
+.phone{width:min(312px,100%);background:var(--navy-900);border-radius:42px;padding:10px;box-shadow:var(--shadow-lg);position:relative}
 .phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:96px;height:24px;background:var(--navy-900);border-radius:999px;z-index:2}
 .phone img{border-radius:33px;width:100%;height:auto}
 .float-card{position:absolute;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-md);padding:14px 16px;display:flex;gap:12px;align-items:center;max-width:248px;z-index:3;animation:floaty 6s ease-in-out infinite}
@@ -87,7 +90,7 @@ h1 .accent{color:var(--blue-600)}
 .float-card .icon svg{width:21px;height:21px}
 .float-card b{font-size:14px;display:block;line-height:1.35}
 .float-card small{font-size:12.5px;color:var(--slate-500);display:block;line-height:1.4}
-.float-notif{top:64px;left:-8px}
+.float-notif{top:148px;left:-56px}
 .float-notif .icon{background:var(--blue-50);color:var(--blue-600)}
 .float-confirm{bottom:72px;right:-8px;animation-delay:-3s}
 .float-confirm .icon{background:var(--green-50);color:var(--green-700)}
@@ -193,7 +196,7 @@ footer h3{color:#fff;font-size:15px;margin-bottom:18px}
 .footer-links a:hover{color:#fff}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:28px;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 /* Sticky mobile bar */
-.sticky-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--border);transform:translateY(110%);transition:transform .3s}
+.sticky-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--border);box-shadow:0 -8px 24px rgba(10,37,64,.08);transform:translateY(110%);transition:transform .3s}
 .sticky-bar.show{transform:translateY(0)}
 .sticky-bar .btn{width:100%}
 /* Reveal */
@@ -201,6 +204,9 @@ footer h3{color:#fff;font-size:15px;margin-bottom:18px}
 .js .reveal.in{opacity:1;transform:none}
 /* Responsive */
 @media(max-width:1024px){
+.hero-grid{grid-template-columns:minmax(0,1fr);gap:56px}
+.hero-copy{max-width:720px}
+.hero-visual{max-width:520px;width:100%;margin:0 auto}
 .features-grid{grid-template-columns:repeat(2,1fr)}
 .install-grid{grid-template-columns:repeat(2,1fr)}
 .flow-row{grid-template-columns:repeat(2,1fr)}
@@ -209,7 +215,7 @@ footer h3{color:#fff;font-size:15px;margin-bottom:18px}
 @media(max-width:900px){
 .nav-links,.nav-cta{display:none}
 .hamburger{display:flex}
-.hero-grid{grid-template-columns:1fr;gap:56px}
+.hero-grid{grid-template-columns:minmax(0,1fr);gap:48px}
 .hero{padding:56px 0 72px}
 .security-grid{grid-template-columns:1fr;gap:40px}
 .footer-grid{grid-template-columns:1fr 1fr}
@@ -227,7 +233,7 @@ h1{font-size:37px}
 .features-grid,.steps,.install-grid{grid-template-columns:1fr}
 .steps::before{display:none}
 .float-card{max-width:204px;padding:11px 13px}
-.float-notif{left:0;top:44px}
+.float-notif{left:0;top:156px}
 .float-confirm{right:0;bottom:52px}
 .shot{width:214px}.shot .phone{width:214px}
 .carousel-btn{display:none}
@@ -276,7 +282,7 @@ html{scroll-behavior:auto}
 <!-- Hero -->
 <section class="hero" id="top">
   <div class="container hero-grid">
-    <div>
+    <div class="hero-copy">
       <span class="badge"><span class="dot" aria-hidden="true"></span>SMART UPI PAYMENT AUTOMATION</span>
       <h1>Customer Pays.<br>Your Website Gets Confirmed.<br><span class="accent">Automatically.</span></h1>
       <p class="lead">Stop manually checking payment screenshots and confirming orders. PayAlert detects payment notifications and sends matching payment alerts to your website.</p>
